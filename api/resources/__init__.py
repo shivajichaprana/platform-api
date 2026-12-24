@@ -1,0 +1,1 @@
+"""Typed infrastructure resource contracts."""

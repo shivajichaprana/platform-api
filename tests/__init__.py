@@ -1,0 +1,1 @@
+"""Local contract regression tests."""
