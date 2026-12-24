@@ -1,0 +1,15 @@
+{
+  "apiVersion": "platform.local/v1alpha1",
+  "kind": "Compute",
+  "metadata": {
+    "name": "sample-compute",
+    "team": "team-demo",
+    "environment": "sandbox"
+  },
+  "spec": {
+    "size": "small",
+    "replicas": 2,
+    "imageAlias": "sample-web-v1",
+    "port": 8080
+  }
+}

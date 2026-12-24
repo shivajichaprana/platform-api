@@ -1,0 +1,15 @@
+{
+  "apiVersion": "platform.local/v1alpha1",
+  "kind": "Bucket",
+  "metadata": {
+    "name": "sample-bucket",
+    "team": "team-demo",
+    "environment": "sandbox"
+  },
+  "spec": {
+    "access": "private",
+    "storageGiB": 50,
+    "retentionDays": 30,
+    "versioning": true
+  }
+}

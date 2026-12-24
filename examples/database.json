@@ -1,0 +1,14 @@
+{
+  "apiVersion": "platform.local/v1alpha1",
+  "kind": "Database",
+  "metadata": {
+    "name": "sample-database",
+    "team": "team-demo",
+    "environment": "sandbox"
+  },
+  "spec": {
+    "engine": "postgresql",
+    "size": "small",
+    "storageGiB": 20
+  }
+}
