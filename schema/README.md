@@ -53,6 +53,8 @@ The file reader accepts UTF-8 JSON up to 1 MiB and 32 container levels. It rejec
 duplicate members, nonfinite values, numeric tokens longer than 64 characters and
 absolute numeric magnitudes above 10^12. The input file is never modified.
 
-Validation establishes only the local declaration shape and bounds. There is no
-HTTP API, authentication, persistent request store, quota/approval evaluator,
-reconciler or infrastructure executor in this increment.
+Validation establishes only the local declaration shape and bounds. The optional
+[local HTTP layer](../api/README.md) separately authenticates explicit bindings and
+checks team/environment scope, then returns validation-only output. No persistent
+request store, quota/approval evaluator, reconciler or infrastructure executor is
+connected.

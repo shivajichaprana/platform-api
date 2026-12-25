@@ -2,9 +2,10 @@
 
 Typed local resource declarations for a self-service infrastructure control plane.
 Validate nonproduction compute, database and private-bucket requests against a
-versioned JSON Schema, then work with immutable Python values. This increment has
-no HTTP server, authentication, persistence, quota/approval evaluator, reconciler
-or infrastructure executor. Validation never submits or provisions a resource.
+versioned JSON Schema, then work with immutable Python values. A local HTTP
+prototype binds each request to an explicitly configured principal's team and
+environments. It returns validation reports only: no durable submission, quota/
+approval evaluation, reconciliation or infrastructure execution is connected.
 
 ## Quick start
 
@@ -39,6 +40,37 @@ The local reference is a declaration key, not an authenticated identity or cloud
 allocation. Only sandbox/development/test scopes are accepted. No account values,
 credentials, real request data or external image locations belong in examples.
 
+## Local request API
+
+```sh
+python examples/request_demo.py
+```
+
+This synthetic demo starts a transient listener on `127.0.0.1` with a system-chosen
+port, exercises valid/forbidden/unauthenticated requests, then closes it. The public
+fixture is for this demo only. No real credentials, existing GitHub tokens or cloud
+credentials are read, generated or reused.
+
+`api.server.create_server(authenticator, port=0)` requires an explicit
+`api.auth.BearerAuthenticator`. Supply in-memory opaque-token bindings to immutable
+`Principal(subject, team, environments)` values. There are no default accounts,
+anonymous mode, token issuer, authentication-file loader or automatic listener.
+Running `python -m api.server` alone exits without binding. Authenticator bindings
+are copied at construction; team/environment claims in a resource body never grant
+access. See [the request contract](api/README.md) for supported framing and statuses.
+
+`POST /v1/requests` accepts the resource JSON itself, using one Authorization `Bearer`
+header and UTF-8 `application/json`. HTTP 200 returns `request_status: validated_only`,
+`admission_evaluated: false` and `execution_enabled: false`. Repeated validation
+creates no request ID, persisted request or approval. The same resource schema and
+exact JSON decoder serve both the CLI and HTTP path.
+
+The stdlib [HTTP server](https://docs.python.org/3/library/http.server.html) is a
+local prototype, without TLS, production hardening, token lifecycle or an external
+identity provider. Use synthetic bindings only; do not expose this listener or send
+real credentials over it. Browser Origin requests are rejected and no CORS support
+is provided. The factory has no external-bind option.
+
 ## Development
 
 In the activated environment:
@@ -48,7 +80,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -q --strict-config --strict-markers
 python -m ruff check .
 python -m ruff format --check .
-python -m mypy --strict api tests
+python -m mypy --strict api examples tests
 python tests/check_examples.py
 ```
 

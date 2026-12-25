@@ -52,7 +52,20 @@ def main() -> None:
         assert result.stdout == "" and result.stderr == "Cannot read supported local JSON input.\n"
         result = run(directory / "missing.json", 2)
         assert result.stdout == ""
-    print("All synthetic resource CLI contracts passed; execution remains disabled.")
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "examples/request_demo.py")],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=20,
+    )
+    assert result.returncode == 0 and result.stderr == ""
+    assert "local listener stopped" in result.stdout
+    assert "fixture-only-" not in result.stdout
+    print(
+        "All synthetic resource CLI and loopback HTTP contracts passed; execution stays disabled."
+    )
 
 
 if __name__ == "__main__":

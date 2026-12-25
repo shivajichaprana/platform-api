@@ -34,7 +34,7 @@ jobs:
         run: |
           python -m ruff check .
           python -m ruff format --check .
-          python -m mypy --strict api tests
+          python -m mypy --strict api examples tests
 
   examples:
     name: Offline resource CLI
