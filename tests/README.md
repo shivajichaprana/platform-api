@@ -19,3 +19,9 @@ The HTTP prototype authenticates only its explicitly configured local bindings;
 it does not establish an external identity or real ownership. These checks do not
 establish admission policy, successful
 provisioning, cloud isolation, measured capacity, reconciliation or deletion.
+
+Policy regressions cover projected aggregate limits, explicit create/replace
+semantics, incomplete/duplicate/mixed usage, strict rules loading and review
+scope/self-review/evidence binding. Approval never overrides an exceeded quota.
+The runtime-only example job also runs the synthetic policy demo. These are
+caller-declared decisions, without live inventory, review authentication or admission.

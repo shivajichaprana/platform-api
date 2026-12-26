@@ -80,7 +80,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -q --strict-config --strict-markers
 python -m ruff check .
 python -m ruff format --check .
-python -m mypy --strict api examples tests
+python -m mypy --strict api policy examples tests
 python tests/check_examples.py
 ```
 
@@ -88,3 +88,14 @@ Runtime dependencies are in `requirements.txt`; development pins include the sam
 runtime pin. CI checks Python 3.10 and 3.13 and runs the CLI examples in a separate
 job with only runtime dependencies. `ci-complete` requires both results to succeed.
 See [tests/README.md](tests/README.md) for coverage and limits.
+
+## Local quota and review evaluation
+
+```sh
+python examples/policy_demo.py
+```
+
+The [policy contract](policy/README.md) evaluates declared usage and explicit
+per-team/environment rules. It reports eligibility, review requirements, denial or
+blocked evidence without enforcing live quotas or executing infrastructure. The
+HTTP endpoint remains validation-only and is not connected to this evaluator.

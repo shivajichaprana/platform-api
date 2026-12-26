@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "teams": {
+    "team-demo": {
+      "sandbox": {
+        "resources": 10,
+        "replicas": 12,
+        "storage_gib": 200,
+        "review_above_replicas": 2,
+        "review_kinds": ["Database"],
+        "reviewers": ["demo-reviewer"]
+      }
+    }
+  }
+}

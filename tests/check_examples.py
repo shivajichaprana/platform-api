@@ -63,6 +63,16 @@ def main() -> None:
     assert result.returncode == 0 and result.stderr == ""
     assert "local listener stopped" in result.stdout
     assert "fixture-only-" not in result.stdout
+    policy = subprocess.run(
+        [sys.executable, str(ROOT / "examples/policy_demo.py")],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=20,
+    )
+    assert policy.returncode == 0 and policy.stderr == ""
+    assert "Synthetic quota/review contracts passed" in policy.stdout
     print(
         "All synthetic resource CLI and loopback HTTP contracts passed; execution stays disabled."
     )
