@@ -25,3 +25,9 @@ semantics, incomplete/duplicate/mixed usage, strict rules loading and review
 scope/self-review/evidence binding. Approval never overrides an exceeded quota.
 The runtime-only example job also runs the synthetic policy demo. These are
 caller-declared decisions, without live inventory, review authentication or admission.
+
+Reconciliation tests cover normalized drift, missing/incomplete/future/stale
+evidence, exact freshness boundaries, duplicate/mixed scope, deterministic batch
+projection, in-sync policy denial, unmanaged retention, step deferral and review
+binding to preceding projected proposals. The runtime-only example pipeline also
+checks a proposal followed by explicitly supplied synthetic projected evidence.

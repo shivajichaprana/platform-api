@@ -73,6 +73,16 @@ def main() -> None:
     )
     assert policy.returncode == 0 and policy.stderr == ""
     assert "Synthetic quota/review contracts passed" in policy.stdout
+    reconciliation = subprocess.run(
+        [sys.executable, str(ROOT / "examples/reconcile_demo.py")],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=20,
+    )
+    assert reconciliation.returncode == 0 and reconciliation.stderr == ""
+    assert "zero corrections executed" in reconciliation.stdout
     print(
         "All synthetic resource CLI and loopback HTTP contracts passed; execution stays disabled."
     )

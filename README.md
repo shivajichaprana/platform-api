@@ -80,7 +80,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -q --strict-config --strict-markers
 python -m ruff check .
 python -m ruff format --check .
-python -m mypy --strict api policy examples tests
+python -m mypy --strict api policy reconcile examples tests
 python tests/check_examples.py
 ```
 
@@ -99,3 +99,14 @@ The [policy contract](policy/README.md) evaluates declared usage and explicit
 per-team/environment rules. It reports eligibility, review requirements, denial or
 blocked evidence without enforcing live quotas or executing infrastructure. The
 HTTP endpoint remains validation-only and is not connected to this evaluator.
+
+## Offline reconciliation
+
+```sh
+python examples/reconcile_demo.py
+```
+
+A [bounded reconciliation pass](reconcile/README.md) compares desired and supplied
+observed declarations, checks current quota/review context, and proposes changes.
+It never executes corrections. The demo explicitly replays projected synthetic
+evidence; it does not observe or change infrastructure. HTTP remains validation-only.
