@@ -38,3 +38,8 @@ review replay across changed contexts and exact freshness transitions are checke
 through the same resource in each layer. `python tests/check_contracts.py` runs a
 standard-library/runtime-only HTTP-to-policy-to-reconciliation check for all three
 resource kinds and always closes the synthetic loopback listener.
+
+CI has four required results: the Python 3.10/3.13 test matrix, static quality,
+runtime examples and standalone HTTP/policy authority contracts. The aggregate
+runs even after failed/cancelled/skipped dependencies and accepts only four success
+results. The contract job installs runtime requirements only, without pytest.

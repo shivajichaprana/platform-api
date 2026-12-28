@@ -85,8 +85,9 @@ python tests/check_examples.py
 ```
 
 Runtime dependencies are in `requirements.txt`; development pins include the same
-runtime pin. CI checks Python 3.10 and 3.13 and runs the CLI examples in a separate
-job with only runtime dependencies. `ci-complete` requires both results to succeed.
+runtime pin. CI tests Python 3.10 and 3.13, runs lint/format/strict types in a dedicated
+job, and checks examples plus HTTP/policy authority contracts in separate runtime-only
+jobs. `ci-complete` requires all four job results to succeed.
 See [tests/README.md](tests/README.md) for coverage and limits.
 
 ## Local quota and review evaluation
