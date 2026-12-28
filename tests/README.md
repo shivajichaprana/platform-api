@@ -31,3 +31,10 @@ evidence, exact freshness boundaries, duplicate/mixed scope, deterministic batch
 projection, in-sync policy denial, unmanaged retention, step deferral and review
 binding to preceding projected proposals. The runtime-only example pipeline also
 checks a proposal followed by explicitly supplied synthetic projected evidence.
+
+Cross-layer contracts independently verify that HTTP/schema validation is not
+quota clearance or reconciliation authority. Storage boundaries, incomplete usage,
+review replay across changed contexts and exact freshness transitions are checked
+through the same resource in each layer. `python tests/check_contracts.py` runs a
+standard-library/runtime-only HTTP-to-policy-to-reconciliation check for all three
+resource kinds and always closes the synthetic loopback listener.
