@@ -7,6 +7,11 @@ prototype binds each request to an explicitly configured principal's team and
 environments. It returns validation reports only: no durable submission, quota/
 approval evaluation, reconciliation or infrastructure execution is connected.
 
+Detailed references: [resource model](docs/resource-model.md),
+[request lifecycle](docs/request-lifecycle.md), [wire schema](schema/README.md),
+[HTTP boundary](api/README.md), [policy](policy/README.md), and
+[reconciliation](reconcile/README.md).
+
 ## Quick start
 
 Use Python 3.10 or newer, from the repository root:
