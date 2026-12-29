@@ -76,6 +76,29 @@ identity provider. Use synthetic bindings only; do not expose this listener or s
 real credentials over it. Browser Origin requests are rejected and no CORS support
 is provided. The factory has no external-bind option.
 
+## Make commands
+
+```sh
+make help
+make apply INPUT=examples/compute.json
+make serve
+make reconcile
+```
+
+Make defaults to help. `apply` validates local input and prints the existing CLI
+report; it does not submit, persist or provision anything. `serve` runs the
+synthetic transient loopback demo and stops, rather than starting a persistent
+service. `reconcile` runs the synthetic proposal/replay demo with zero executed
+corrections. These demonstration targets have no real credential or cloud setup.
+Use the explicit Python APIs for caller-supplied authentication and evidence.
+
+`PYTHON` selects one executable path, including paths with spaces. `INPUT` selects
+the local declaration for apply; it does not change the fixed demo inputs for
+serve/reconcile. Failures remain nonzero through Make (typically Make exit 2,
+which can differ from the underlying CLI status). No target installs dependencies.
+In an environment with development requirements, `make check` runs the commands
+below; `format` checks formatting without changing files.
+
 ## Development
 
 In the activated environment:

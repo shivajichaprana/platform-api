@@ -43,3 +43,8 @@ CI has four required results: the Python 3.10/3.13 test matrix, static quality,
 runtime examples and standalone HTTP/policy authority contracts. The aggregate
 runs even after failed/cancelled/skipped dependencies and accepts only four success
 results. The contract job installs runtime requirements only, without pytest.
+
+Build checks exercise default/help, validation-only apply for all resource kinds,
+invalid/missing inputs, executable/input paths with spaces, unchanged source files,
+transient demo shutdown and nonzero tool-failure propagation through Make. The
+check-target failure case uses a failing executable and never recursively runs tests.
